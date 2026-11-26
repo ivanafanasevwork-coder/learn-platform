@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Вход — Учебная платформа</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-page">
+  <form class="login-card" id="loginForm">
+    <h1>Учебная платформа</h1>
+    <p class="sub">Рабочие специальности · вход в кабинет</p>
+
+    <label for="login">Логин</label>
+    <input id="login" autocomplete="username" required>
+
+    <label for="password">Пароль</label>
+    <input id="password" type="password" autocomplete="current-password" required>
+
+    <button type="submit">Войти</button>
+    <div class="error" id="error"></div>
+
+    <div class="hint">
+      Демо-доступ:<br>
+      админ — <b>admin</b> / <b>admin123</b><br>
+      преподаватель — <b>viktor</b> / <b>12345</b><br>
+      ученик — <b>student</b> / <b>12345</b>
+    </div>
+  </form>
+
+  <script src="data.js"></script>
+  <script src="core.js"></script>
+  <script>
+    const db = loadDb();
+    const already = currentUser(db);
+    if (already) location.href = HOME[already.role];
+
+    document.getElementById('loginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const db = loadDb();
+      const login = document.getElementById('login').value.trim().toLowerCase();
+      const password = document.getElementById('password').value;
+      const user = db.users.find(u => u.login === login && u.password === password);
+      const error = document.getElementById('error');
+
+      if (!user) { error.textContent = 'Неверный логин или пароль'; return; }
+      if (user.blocked) { error.textContent = 'Доступ заблокирован. Обратитесь к администратору'; return; }
+
+      localStorage.setItem('currentUser', user.login);
+      location.href = HOME[user.role];
+    });
+  </script>
+</body>
+</html>

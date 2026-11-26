@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Кабинет ученика — Учебная платформа</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="logo">Учебная платформа</div>
+    <div class="user">
+      <span id="userName"></span>
+      <button class="secondary" id="logout">Выйти</button>
+    </div>
+  </header>
+
+  <nav>
+    <button data-tab="schedule" class="active">Расписание</button>
+    <button data-tab="video">Видеоуроки</button>
+    <button data-tab="homework">Домашние задания</button>
+  </nav>
+
+  <main>
+    <section class="tab active" id="schedule">
+      <h2>Расписание на неделю</h2>
+      <div id="scheduleList"></div>
+    </section>
+
+    <section class="tab" id="video">
+      <h2>Подключение к видеоурокам</h2>
+      <div id="videoList"></div>
+    </section>
+
+    <section class="tab" id="homework">
+      <h2>Домашние задания</h2>
+      <div id="homeworkList"></div>
+    </section>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="core.js"></script>
+  <script src="cabinet.js"></script>
+</body>
+</html>

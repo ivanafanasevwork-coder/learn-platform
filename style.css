@@ -1,0 +1,190 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  background: #f2f4f8;
+  color: #1d2433;
+  min-height: 100vh;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 16px;
+  background: #4f6ef7;
+  color: #fff;
+  font-weight: 600;
+}
+button:hover { background: #3c59de; }
+button.secondary { background: #e6e9f2; color: #1d2433; }
+button.secondary:hover { background: #d6dbe8; }
+button:disabled { background: #b8c0d6; cursor: default; }
+
+input, textarea {
+  font: inherit;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #cfd5e3;
+  border-radius: 8px;
+  background: #fff;
+}
+input:focus, textarea:focus { outline: 2px solid #4f6ef7; border-color: transparent; }
+
+/* ---------- Вход ---------- */
+.login-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.login-card {
+  width: 100%;
+  max-width: 360px;
+  background: #fff;
+  padding: 32px;
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(30, 40, 80, .08);
+}
+.login-card h1 { font-size: 24px; margin-bottom: 4px; }
+.login-card .sub { color: #6b7488; margin-bottom: 24px; }
+.login-card label { display: block; font-size: 14px; margin: 14px 0 6px; color: #4a5368; }
+.login-card button { width: 100%; margin-top: 22px; }
+.error { color: #d93a3a; font-size: 14px; margin-top: 12px; min-height: 18px; }
+.hint {
+  margin-top: 20px;
+  font-size: 13px;
+  color: #6b7488;
+  background: #f5f7fb;
+  padding: 10px 12px;
+  border-radius: 8px;
+}
+
+/* ---------- Кабинет ---------- */
+header {
+  background: #fff;
+  border-bottom: 1px solid #e3e7ef;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.logo { font-weight: 700; font-size: 18px; color: #4f6ef7; }
+.user { display: flex; align-items: center; gap: 14px; color: #4a5368; }
+
+nav {
+  display: flex;
+  gap: 6px;
+  padding: 16px 24px 0;
+  max-width: 960px;
+  margin: 0 auto;
+}
+nav button { background: transparent; color: #4a5368; }
+nav button:hover { background: #e6e9f2; }
+nav button.active { background: #4f6ef7; color: #fff; }
+
+main { max-width: 960px; margin: 0 auto; padding: 20px 24px 40px; }
+.tab { display: none; }
+.tab.active { display: block; }
+h2 { font-size: 20px; margin-bottom: 16px; }
+
+.card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 18px 20px;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 8px rgba(30, 40, 80, .05);
+}
+
+/* Расписание */
+.day { margin-bottom: 18px; }
+.day h3 { font-size: 15px; color: #6b7488; margin-bottom: 8px; }
+.day.today h3 { color: #4f6ef7; }
+.day.today h3::after { content: " · сегодня"; }
+.lesson-row { display: flex; gap: 16px; align-items: center; }
+.lesson-row .time { font-weight: 600; width: 110px; flex-shrink: 0; }
+.lesson-row .teacher { color: #6b7488; font-size: 14px; }
+
+/* Видеоуроки */
+.video-card { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.video-card .meta { color: #6b7488; font-size: 14px; margin-top: 4px; }
+.badge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 20px;
+  margin-left: 8px;
+}
+.badge.live { background: #ffe3e3; color: #d93a3a; }
+.badge.soon { background: #e8edff; color: #4f6ef7; }
+.badge.done { background: #e2f6e9; color: #23914d; }
+.badge.todo { background: #fff2d9; color: #b7790a; }
+
+/* Домашние задания */
+.hw-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.hw-desc { margin: 8px 0 12px; color: #4a5368; }
+.hw-deadline { font-size: 14px; color: #6b7488; }
+.hw-answer { background: #f5f7fb; padding: 10px 12px; border-radius: 8px; margin-top: 8px; white-space: pre-wrap; }
+.hw-form textarea { min-height: 80px; resize: vertical; margin-bottom: 10px; }
+.hw-actions { display: flex; gap: 8px; }
+
+/* ---------- Общие элементы для преподавателя и админа ---------- */
+select {
+  font: inherit;
+  padding: 10px 12px;
+  border: 1px solid #cfd5e3;
+  border-radius: 8px;
+  background: #fff;
+}
+textarea { min-height: 80px; resize: vertical; }
+button.small { padding: 6px 10px; font-size: 13px; }
+button.danger { background: #fde4e4; color: #c62f2f; }
+button.danger:hover { background: #f9cfcf; }
+a { color: #4f6ef7; }
+code { font-family: ui-monospace, Menlo, monospace; font-size: 13px; }
+.muted { color: #8a93a8; font-weight: 400; font-size: 15px; }
+.meta { color: #6b7488; font-size: 14px; margin-top: 4px; }
+.empty { color: #8a93a8; padding: 16px 4px; }
+main h2 + .card, main .card + h2 { margin-top: 0; }
+main section h2:not(:first-child) { margin-top: 28px; }
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 16px;
+}
+.form-grid label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: #4a5368; }
+.form-grid .wide { grid-column: 1 / -1; }
+@media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } }
+
+.row { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+
+.filters { display: flex; gap: 10px; margin-bottom: 12px; align-items: center; }
+.filters input[type=checkbox] { width: auto; margin-right: 6px; }
+.filters label { display: flex; align-items: center; color: #4a5368; }
+
+.notice { border-left: 4px solid #23914d; line-height: 1.7; }
+
+.counter:not(:empty) {
+  background: #d93a3a;
+  color: #fff;
+  border-radius: 10px;
+  padding: 1px 7px;
+  font-size: 12px;
+  margin-left: 4px;
+}
+
+.grade-form { display: flex; gap: 8px; margin-top: 12px; }
+.grade-form input { flex: 1; }
+.teacher-comment { background: #eef8f1; }
+
+.table-wrap { padding: 0; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid #eef0f5; }
+th { color: #6b7488; font-weight: 600; background: #fafbfd; }
+tr:last-child td { border-bottom: none; }
+tr.blocked td { color: #9aa2b5; }
+td.actions { white-space: nowrap; text-align: right; }
+td.actions button { margin-left: 4px; }
