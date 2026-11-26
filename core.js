@@ -2,9 +2,9 @@
 // ВНИМАНИЕ: это демо. Данные хранятся в localStorage одного браузера.
 // В рабочей версии эти функции заменяются запросами к серверу.
 
-const DB_KEY = 'lp_db_v1';
+const DB_KEY = 'lp_db_v2';
 const DAYS = ['', 'Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота', 'Воскресенье'];
-const ROLES = { admin: 'Администратор', teacher: 'Преподаватель', student: 'Ученик' };
+const ROLES = { admin: 'Администратор', teacher: 'Мастер', student: 'Ученик' };
 const HOME = { admin: 'admin.html', teacher: 'teacher.html', student: 'cabinet.html' };
 
 // ---------- База данных ----------
@@ -15,6 +15,7 @@ function uid() {
 function seedDb() {
   const db = JSON.parse(JSON.stringify(SEED));
   ['schedule', 'homework', 'submissions'].forEach(k => db[k].forEach(x => { x.id = x.id || uid(); }));
+  db.groups = db.groups || [];
   db.users.forEach(u => { u.blocked = false; });
   return db;
 }
@@ -36,14 +37,46 @@ function findUser(db, login) {
 }
 
 function teacherName(db, login) {
-  return findUser(db, login)?.name || '—';
+  return findUser(db, login)?.name || 'мастер не назначен';
 }
 
+// ---------- Связи между ролями ----------
+// Всё держится на группах: ученик состоит в группе, за группой закреплён мастер.
+// Уроки и задания выдаются группе — значит, их видят все её ученики,
+// а всё, что ученики сдают, попадает на проверку мастеру группы.
+
 function groupsOf(db) {
-  const set = new Set();
-  db.users.forEach(u => u.group && set.add(u.group));
-  db.schedule.forEach(l => set.add(l.group));
-  return [...set].sort();
+  return db.groups.map(g => g.name).sort();
+}
+
+function findGroup(db, name) {
+  return db.groups.find(g => g.name === name);
+}
+
+function groupTeacher(db, groupName) {
+  return findGroup(db, groupName)?.teacher || '';
+}
+
+function teacherGroups(db, login) {
+  return db.groups.filter(g => g.teacher === login).map(g => g.name).sort();
+}
+
+function groupStudents(db, groupName) {
+  return db.users.filter(u => u.role === 'student' && u.group === groupName)
+    .sort((a, b) => a.name.localeCompare(b.name));
+}
+
+function hwOfGroup(db, groupName) {
+  return db.homework.filter(h => h.group === groupName)
+    .sort((a, b) => a.deadline.localeCompare(b.deadline));
+}
+
+function submissionOf(db, hwId, login) {
+  return db.submissions.find(s => s.hwId === hwId && s.student === login);
+}
+
+function ensureGroup(db, name) {
+  if (!findGroup(db, name)) db.groups.push({ name, teacher: '' });
 }
 
 // ---------- Вход ----------

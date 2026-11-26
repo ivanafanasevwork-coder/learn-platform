@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Вход — Учебная платформа</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body class="login-page">
   <form class="login-card" id="loginForm">
     <h1>Учебная платформа</h1>
-    <p class="sub">Рабочие специальности · вход в кабинет</p>
+    <p class="sub">Обучение профессии «Сварщик» · вход в кабинет</p>
 
     <label for="login">Логин</label>
     <input id="login" autocomplete="username" required>
@@ -23,13 +23,13 @@
     <div class="hint">
       Демо-доступ:<br>
       админ — <b>admin</b> / <b>admin123</b><br>
-      преподаватель — <b>viktor</b> / <b>12345</b><br>
-      ученик — <b>student</b> / <b>12345</b>
+      мастер группы СВ-1 — <b>viktor</b> / <b>12345</b><br>
+      ученик группы СВ-1 — <b>student</b> / <b>12345</b>
     </div>
   </form>
 
-  <script src="data.js"></script>
-  <script src="core.js"></script>
+  <script src="data.js?v=2"></script>
+  <script src="core.js?v=2"></script>
   <script>
     const db = loadDb();
     const already = currentUser(db);

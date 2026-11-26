@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Админ-панель — Учебная платформа</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
   <header>
-    <div class="logo">Учебная платформа</div>
+    <div class="logo">Учебная платформа · Сварщик</div>
     <div class="user">
       <span id="userName"></span>
       <button class="secondary" id="logout">Выйти</button>
@@ -16,25 +16,42 @@
   </header>
 
   <nav>
-    <button data-tab="users" class="active">Пользователи</button>
+    <button data-tab="groups" class="active">Группы</button>
+    <button data-tab="users">Пользователи</button>
     <button data-tab="import">Массовая загрузка</button>
     <button data-tab="settings">Настройки</button>
   </nav>
 
   <main>
+    <!-- Группы -->
+    <section class="tab active" id="groups">
+      <h2>Создать группу</h2>
+      <form class="card form-grid" id="groupForm">
+        <label>Название группы <input name="name" required placeholder="СВ-3"></label>
+        <label>Мастер группы <select name="teacher" class="teacherSelect"></select></label>
+        <div class="wide"><button type="submit">Создать группу</button></div>
+      </form>
+
+      <h2>Все группы</h2>
+      <p class="meta" style="margin:-8px 0 14px">
+        Мастер группы ведёт её уроки, выдаёт задания и проверяет всё, что сдают её ученики.
+      </p>
+      <div id="groupList"></div>
+    </section>
+
     <!-- Пользователи -->
-    <section class="tab active" id="users">
+    <section class="tab" id="users">
       <h2>Выдать доступ</h2>
       <form class="card form-grid" id="userForm">
         <label class="wide">ФИО <input name="name" required placeholder="Петров Иван Сергеевич"></label>
         <label>Роль
           <select name="role" id="roleSelect">
             <option value="student">Ученик</option>
-            <option value="teacher">Преподаватель</option>
+            <option value="teacher">Мастер (преподаватель)</option>
             <option value="admin">Администратор</option>
           </select>
         </label>
-        <label id="groupField">Группа <input name="group" list="groupsList" placeholder="РС-1"></label>
+        <label id="groupField">Группа <select name="group" class="groupSelect"></select></label>
         <label>Логин <input name="login" placeholder="Создастся из ФИО"></label>
         <label>Пароль <input name="password" placeholder="Создастся автоматически"></label>
         <div class="wide"><button type="submit">Создать аккаунт</button></div>
@@ -47,7 +64,7 @@
         <select id="roleFilter">
           <option value="">Все роли</option>
           <option value="student">Ученики</option>
-          <option value="teacher">Преподаватели</option>
+          <option value="teacher">Мастера</option>
           <option value="admin">Администраторы</option>
         </select>
       </div>
@@ -66,10 +83,11 @@
         <p class="hw-desc">
           Вставьте список или загрузите CSV-файл (в Excel: «Файл → Сохранить как → CSV»).
           Каждая строка — <b>ФИО;Группа</b>. Логины и пароли создадутся автоматически,
-          потом их можно скачать одной таблицей для рассылки.
+          потом их можно скачать одной таблицей для рассылки. Если такой группы ещё нет —
+          она создастся, останется закрепить за ней мастера.
         </p>
         <input type="file" id="csvFile" accept=".csv,.txt" style="margin-bottom:10px">
-        <textarea id="csvText" rows="8" placeholder="Сидоров Пётр;РС-1&#10;Козлова Мария;РС-2"></textarea>
+        <textarea id="csvText" rows="8" placeholder="Сидоров Пётр;СВ-1&#10;Козлова Мария;СВ-2"></textarea>
         <div class="hw-actions" style="margin-top:10px">
           <button id="importBtn">Создать аккаунты</button>
         </div>
@@ -83,17 +101,15 @@
       <div class="card">
         <p class="hw-desc">
           Это демо-версия: все данные хранятся в этом браузере. Кнопка ниже удалит
-          всех созданных пользователей, уроки и ответы и вернёт начальные демо-данные.
+          всех созданных пользователей, группы, уроки и ответы и вернёт начальные демо-данные.
         </p>
         <button class="danger" id="resetBtn">Сбросить демо-данные</button>
       </div>
     </section>
   </main>
 
-  <datalist id="groupsList"></datalist>
-
-  <script src="data.js"></script>
-  <script src="core.js"></script>
-  <script src="admin.js"></script>
+  <script src="data.js?v=2"></script>
+  <script src="core.js?v=2"></script>
+  <script src="admin.js?v=2"></script>
 </body>
 </html>

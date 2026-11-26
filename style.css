@@ -188,3 +188,14 @@ tr:last-child td { border-bottom: none; }
 tr.blocked td { color: #9aa2b5; }
 td.actions { white-space: nowrap; text-align: right; }
 td.actions button { margin-left: 4px; }
+
+/* ---------- Группы и журнал ---------- */
+.master-card { border-left: 4px solid #4f6ef7; }
+.notice.warn { border-left-color: #e8913a; }
+.group-row { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; margin: 10px 0 6px; }
+.group-row label { display: flex; gap: 8px; align-items: center; color: #4a5368; }
+.group-title { font-size: 17px; margin: 18px 0 10px; }
+.small-select { padding: 4px 8px; font-size: 13px; }
+.j-grade { font-size: 16px; color: #23914d; }
+.j-none { color: #b8c0d6; }
+th .meta { font-weight: 400; font-size: 12px; margin-top: 2px; }

@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Кабинет преподавателя — Учебная платформа</title>
-  <link rel="stylesheet" href="style.css">
+  <title>Кабинет мастера — Учебная платформа</title>
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
   <header>
-    <div class="logo">Учебная платформа</div>
+    <div class="logo">Учебная платформа · Сварщик</div>
     <div class="user">
       <span id="userName"></span>
       <button class="secondary" id="logout">Выйти</button>
@@ -16,26 +16,44 @@
   </header>
 
   <nav>
-    <button data-tab="lessons" class="active">Мои уроки</button>
+    <button data-tab="review" class="active">Проверка <span class="counter" id="reviewCount"></span></button>
+    <button data-tab="journal">Журнал</button>
+    <button data-tab="lessons">Уроки</button>
     <button data-tab="homework">Домашние задания</button>
-    <button data-tab="review">Проверка <span class="counter" id="reviewCount"></span></button>
   </nav>
 
   <main>
+    <div id="noGroups" class="card notice warn" hidden>
+      Администратор ещё не закрепил за вами ни одной группы. Как только закрепит —
+      здесь появятся ученики, их уроки и домашние задания.
+    </div>
+
+    <!-- Проверка -->
+    <section class="tab active" id="review">
+      <h2>Сданные домашние задания</h2>
+      <p class="meta" style="margin:-8px 0 14px">Сюда попадает всё, что сдают ученики ваших групп.</p>
+      <div class="filters">
+        <label><input type="checkbox" id="onlyNew" checked> Только непроверенные</label>
+      </div>
+      <div id="reviewList"></div>
+    </section>
+
+    <!-- Журнал -->
+    <section class="tab" id="journal">
+      <h2>Журнал оценок</h2>
+      <div id="journalList"></div>
+    </section>
+
     <!-- Уроки -->
-    <section class="tab active" id="lessons">
+    <section class="tab" id="lessons">
       <h2>Назначить урок</h2>
       <form class="card form-grid" id="lessonForm">
-        <label>Группа
-          <input name="group" list="groupsList" required placeholder="РС-1">
-        </label>
-        <label>День недели
-          <select name="day" id="daySelect"></select>
-        </label>
+        <label>Группа <select name="group" class="groupSelect" required></select></label>
+        <label>День недели <select name="day" id="daySelect"></select></label>
         <label>Начало <input name="start" type="time" value="10:00" required></label>
         <label>Конец  <input name="end" type="time" value="11:30" required></label>
-        <label class="wide">Специальность / тема
-          <input name="subject" list="subjectsList" required placeholder="Сварщик">
+        <label class="wide">Тема урока
+          <input name="subject" list="subjectsList" required placeholder="Ручная дуговая сварка (РДС)">
         </label>
         <label class="wide">Ссылка на видеоурок (необязательно)
           <input name="videoUrl" type="url" placeholder="Если пусто — комната создастся автоматически">
@@ -43,7 +61,7 @@
         <div class="wide"><button type="submit">Добавить урок</button></div>
       </form>
 
-      <h2>Мои уроки</h2>
+      <h2>Уроки моих групп</h2>
       <div id="lessonList"></div>
     </section>
 
@@ -51,12 +69,10 @@
     <section class="tab" id="homework">
       <h2>Выдать домашнее задание</h2>
       <form class="card form-grid" id="hwForm">
-        <label>Группа
-          <input name="group" list="groupsList" required placeholder="РС-1">
-        </label>
+        <label>Группа <select name="group" class="groupSelect" required></select></label>
         <label>Срок сдачи <input name="deadline" type="date" required></label>
-        <label class="wide">Специальность
-          <input name="subject" list="subjectsList" required placeholder="Сварщик">
+        <label class="wide">Раздел
+          <input name="subject" list="subjectsList" required placeholder="Ручная дуговая сварка">
         </label>
         <label class="wide">Тема задания <input name="title" required></label>
         <label class="wide">Что нужно сделать
@@ -65,25 +81,15 @@
         <div class="wide"><button type="submit">Выдать задание</button></div>
       </form>
 
-      <h2>Выданные задания</h2>
+      <h2>Задания моих групп</h2>
       <div id="hwList"></div>
-    </section>
-
-    <!-- Проверка -->
-    <section class="tab" id="review">
-      <h2>Проверка домашних заданий</h2>
-      <div class="filters">
-        <label><input type="checkbox" id="onlyNew" checked> Только непроверенные</label>
-      </div>
-      <div id="reviewList"></div>
     </section>
   </main>
 
-  <datalist id="groupsList"></datalist>
   <datalist id="subjectsList"></datalist>
 
-  <script src="data.js"></script>
-  <script src="core.js"></script>
-  <script src="teacher.js"></script>
+  <script src="data.js?v=2"></script>
+  <script src="core.js?v=2"></script>
+  <script src="teacher.js?v=2"></script>
 </body>
 </html>

@@ -3,15 +3,18 @@ let { db, user } = requireRole('student');
 const today = todayNum();
 
 const myLessons = () => sortLessons(db.schedule.filter(l => l.group === user.group));
+// Мастер группы: ведёт уроки и проверяет домашние задания
+const master = () => teacherName(db, groupTeacher(db, user.group));
 
 // ---------- Расписание ----------
 function renderSchedule() {
   const lessons = myLessons();
+  const info = `<div class="card master-card">Группа <b>${esc(user.group)}</b> · ваш мастер: <b>${esc(master())}</b></div>`;
   if (!lessons.length) {
-    document.getElementById('scheduleList').innerHTML = '<div class="empty">Уроков пока нет</div>';
+    document.getElementById('scheduleList').innerHTML = info + '<div class="empty">Уроков пока нет</div>';
     return;
   }
-  let html = '';
+  let html = info;
   for (let d = 1; d <= 7; d++) {
     const day = lessons.filter(l => l.day === d);
     if (!day.length) continue;
@@ -22,7 +25,7 @@ function renderSchedule() {
           <div class="time">${esc(l.start)}–${esc(l.end)}</div>
           <div>
             <div>${esc(l.subject)}</div>
-            <div class="teacher">${esc(teacherName(db, l.teacher))}</div>
+            <div class="teacher">${esc(master())}</div>
           </div>
         </div>`;
     });
@@ -51,7 +54,7 @@ function renderVideo() {
       <div class="card video-card">
         <div>
           <div><b>${esc(l.subject)}</b><span class="badge ${st.cls}">${st.text}</span></div>
-          <div class="meta">${esc(l.start)}–${esc(l.end)} · ${esc(teacherName(db, l.teacher))}</div>
+          <div class="meta">${esc(l.start)}–${esc(l.end)} · ${esc(master())}</div>
         </div>
         <button data-url="${esc(roomUrl(l))}" ${st.cls === 'done' ? 'disabled' : ''}>Подключиться</button>
       </div>`;
@@ -83,7 +86,7 @@ function renderHomework() {
       body = `
         <div class="hw-deadline">Ваш ответ (сдано ${fmtDateTime(s.at)}):</div>
         <div class="hw-answer">${esc(s.text)}</div>
-        ${s.comment ? `<div class="hw-deadline" style="margin-top:10px">Комментарий преподавателя:</div>
+        ${s.comment ? `<div class="hw-deadline" style="margin-top:10px">Комментарий мастера:</div>
                        <div class="hw-answer teacher-comment">${esc(s.comment)}</div>` : ''}
         ${s.grade ? '' : `<div class="hw-actions" style="margin-top:10px">
            <button class="secondary" data-edit="${hw.id}">Изменить ответ</button></div>`}`;
@@ -101,7 +104,7 @@ function renderHomework() {
           <div class="hw-deadline">до ${fmtDate(hw.deadline)}</div>
         </div>
         <div class="hw-desc">${esc(hw.description)}</div>
-        <div class="hw-deadline" style="margin-bottom:8px">Преподаватель: ${esc(teacherName(db, hw.teacher))}</div>
+        <div class="hw-deadline" style="margin-bottom:8px">Мастер: ${esc(master())} · проверит вашу работу</div>
         ${body}
       </div>`;
   }).join('') || '<div class="empty">Заданий пока нет</div>';
